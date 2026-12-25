@@ -1,4 +1,46 @@
-# Fai
+# Fai — historical Rust compiler
+
+This read-only archive preserves the Rust implementation of Fai. For current
+source, issues, releases and package tags, visit
+**[Krzysztof-Cieslak/fai](https://github.com/Krzysztof-Cieslak/fai)**.
+Workflows are disabled here. Historical publishing commands and installation
+links refer to the original project.
+
+## Reproduce a build
+
+The default branch contains [Fai 0.2.0](https://github.com/Krzysztof-Cieslak/fai-old/tree/v0.2.0) with this notice.
+Use the original tag for an exact source tree. With Git, rustup and a native
+linker installed, run the following on Linux or macOS:
+
+```sh
+git clone https://github.com/Krzysztof-Cieslak/fai-old.git
+cd fai-old
+git switch --detach v0.2.0
+cargo build --locked --release -p fai-cli
+target/release/fai build-info
+target/release/fai --no-daemon check samples/Hello.fai
+target/release/fai --no-daemon test samples/Lists.fai
+target/release/fai --no-daemon run samples/Hello.fai
+target/release/fai --no-daemon build samples/Hello.fai --out target/hello
+target/hello
+```
+
+The original compiler releases retain their annotated tags, including
+`v0.0.1` and `v0.1.0`. Other reference points:
+
+- [Compiler comparisons](https://github.com/Krzysztof-Cieslak/fai-old/tree/0075b33b5725de679e6591b7d5aba711d0ebabf8):
+  Rust and Fai compilers together, including the [comparison tools](https://github.com/Krzysztof-Cieslak/fai-old/blob/0075b33b5725de679e6591b7d5aba711d0ebabf8/bootstrap/README.md),
+  test inventories, seed, workflows and build instructions.
+- [Pre-split source](https://github.com/Krzysztof-Cieslak/fai-old/tree/0251d3f4a7010ca4dd35611c7898a506656c0069):
+  the full development history through the start of the repository split,
+  including the final optional Rust compiler code and benchmark harness.
+- [Measured benchmark revision](https://github.com/Krzysztof-Cieslak/fai-old/tree/647ddb2ebd39f4bc3f45b56878bd84b542ca6294):
+  source for the October 2026 performance reports.
+
+Check out the matching revision before following historical instructions.
+Keep the full history for comparisons that reconstruct an earlier compiler.
+
+## Original Fai 0.2.0 README
 
 A small, strict, pure, statically typed functional language in the ML / F# / Elm
 family, with a native compiler written in Rust.
