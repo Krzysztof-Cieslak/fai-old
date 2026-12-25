@@ -21,7 +21,7 @@ target/release/fai build-info
 target/release/fai --no-daemon check samples/Hello.fai
 target/release/fai --no-daemon test samples/Lists.fai
 target/release/fai --no-daemon run samples/Hello.fai
-target/release/fai --no-daemon build samples/Hello.fai --out target/hello
+target/release/fai --no-daemon build samples/Hello.fai --out "$PWD/target/hello"
 target/hello
 ```
 
